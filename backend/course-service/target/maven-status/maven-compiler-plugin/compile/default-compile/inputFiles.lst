@@ -1,8 +1,8 @@
-C:\Users\Venkatesan\OneDrive\Desktop\lerning application\backend\course-service\src\main\java\com\lms\courseservice\config\SecurityConfig.java
-C:\Users\Venkatesan\OneDrive\Desktop\lerning application\backend\course-service\src\main\java\com\lms\courseservice\model\Course.java
-C:\Users\Venkatesan\OneDrive\Desktop\lerning application\backend\course-service\src\main\java\com\lms\courseservice\repository\CourseRepository.java
-C:\Users\Venkatesan\OneDrive\Desktop\lerning application\backend\course-service\src\main\java\com\lms\courseservice\dto\CourseRequest.java
-C:\Users\Venkatesan\OneDrive\Desktop\lerning application\backend\course-service\src\main\java\com\lms\courseservice\CourseServiceApplication.java
-C:\Users\Venkatesan\OneDrive\Desktop\lerning application\backend\course-service\src\main\java\com\lms\courseservice\security\JwtService.java
-C:\Users\Venkatesan\OneDrive\Desktop\lerning application\backend\course-service\src\main\java\com\lms\courseservice\controller\CourseController.java
-C:\Users\Venkatesan\OneDrive\Desktop\lerning application\backend\course-service\src\main\java\com\lms\courseservice\security\JwtAuthFilter.java
+E:\Microservices-Practices\lerning-application-microservices\backend\course-service\src\main\java\com\lms\courseservice\security\JwtAuthFilter.java
+E:\Microservices-Practices\lerning-application-microservices\backend\course-service\src\main\java\com\lms\courseservice\dto\CourseRequest.java
+E:\Microservices-Practices\lerning-application-microservices\backend\course-service\src\main\java\com\lms\courseservice\model\Course.java
+E:\Microservices-Practices\lerning-application-microservices\backend\course-service\src\main\java\com\lms\courseservice\CourseServiceApplication.java
+E:\Microservices-Practices\lerning-application-microservices\backend\course-service\src\main\java\com\lms\courseservice\config\SecurityConfig.java
+E:\Microservices-Practices\lerning-application-microservices\backend\course-service\src\main\java\com\lms\courseservice\security\JwtService.java
+E:\Microservices-Practices\lerning-application-microservices\backend\course-service\src\main\java\com\lms\courseservice\controller\CourseController.java
+E:\Microservices-Practices\lerning-application-microservices\backend\course-service\src\main\java\com\lms\courseservice\repository\CourseRepository.java
