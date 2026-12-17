@@ -1,0 +1,31 @@
+Software Testing
+Unit Testing with JUnit|Specify the behavior of a pricing component with short isolated tests.
+Equality assertions|assertEquals(3,1+2)|Pass|Fail|The evaluated value equals the expected value.
+Exception contracts|assertThrows expects a failure but the call returns normally|Fail|Pass|The expected exception is part of the behavior under test.
+Test isolation|A test relies on the previous method's mutation|Order dependency|Independent fixture|The outcome depends on the suite execution order.
+Parameterized inputs|One rule needs ten boundary cases|Run one test definition with ten inputs|Duplicate setup ten times|Parameters separate examples from shared assertions.
+Approximate checks|Difference 0.001 within tolerance 0.01|Accept|Reject|The measured difference is smaller than the allowed error.
+Browser Testing with Playwright|Automate a checkout workflow using accessible locators and observable outcomes.
+Role queries|A visible submit button named Save|getByRole("button", {name:"Save"})|Match the third div|A role and accessible name describe user-facing behavior.
+Readiness|A loading state lasts a variable time|Wait for visible results|Always sleep exactly one second|An observable condition adapts to runtime variation.
+Context isolation|Two independent sign-in scenarios|Separate browser contexts|Reuse all cookies|Contexts isolate browser session state.
+Strict matching|Two buttons share a label and a click expects one|Narrow the locator|Assume the first is always correct|A unique target avoids ambiguous actions.
+Failure evidence|A UI action fails intermittently|Capture a trace|Delete all diagnostic context|A trace connects actions and page state.
+API Contract Testing|Write executable expectations for a paginated task API.
+Status checks|Creating a record explicitly returns 201|Assert 201|Accept only 200|The documented contract distinguishes creation from retrieval.
+Type checks|A numeric identifier arrives as text|Schema mismatch|Equivalent type|JSON strings and numbers have different types.
+Optional properties|An optional description is absent|Valid by contract|Always invalid|Optional fields are not required for every response.
+Negative cases|Request lacks a mandatory title|Assert rejection and no write|Assert only a success path|Invalid requests should preserve stored state.
+Pagination boundaries|Exactly twenty items with page size ten|Two full pages|Three full pages|A complete second page does not imply another item.
+Quality Strategies for Agile Teams|Plan testing effort around change impact and feedback speed.
+Risk prioritization|Frequent failures in a high-impact flow|Prioritize this flow|Test only cosmetic changes|Probability and impact guide limited effort.
+Boundary analysis|Valid ages 18 through 60 inclusive|Check 17,18,60,61|Check only 32|Boundary pairs exercise acceptance transitions.
+Equivalence classes|All positive inputs follow one branch|Choose representatives plus edges|Require every integer|Equivalent behavior lets examples stand for a class.
+Exploratory sessions|A short session targets navigation recovery|Define a charter|Avoid any learning goal|A charter focuses investigation while leaving room to adapt.
+Regression selection|Shared price logic changes|Check dependent flows|Only test one label|Shared behavior can affect many consumers.
+Performance Testing and Capacity|Interpret repeatable workload measurements for an internal catalog.
+Throughput|900 operations in 30 seconds|30 per second|900 per second|Rate divides completed work by elapsed time.
+Concurrent work|Five independent workers each handle one active task|Five active tasks|One active task|Concurrency counts simultaneous in-flight operations.
+Latency units|0.25 seconds per request|250 milliseconds|25 milliseconds|One second contains one thousand milliseconds.
+Warm caches|A second run reuses cached responses|Record cache state|Treat it as a cold run|Reuse changes the work performed by the service.
+Acceptance criteria|Target p95 below 250 ms and observed p95 of 300 ms|Target missed|Target met|The measured percentile exceeds the allowed threshold.

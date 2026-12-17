@@ -1,0 +1,37 @@
+Mobile Application Development
+Kotlin for Android Interfaces|Model a reading list with safe null handling and concise transformations.
+Nullable values|val title: String? = null then title?.length|null|Exception|A safe call skips invocation on a null receiver.
+Elvis fallback|null ?: "Untitled"|Untitled|Empty string|The fallback runs when the left side is null.
+Immutable bindings|Reassign a val binding|Compile error|Allowed after first read|A val reference cannot be assigned twice.
+Filtered collections|listOf(1,2,3).filter { it > 1 }|[2,3]|[1]|The predicate selects each retained item.
+Data class copies|book.copy(pages = 20)|New instance|Mutates original|Copy builds another value with selected replacements.
+Android Lifecycle and State|Keep a shopping cart usable through rotation, interruptions and return visits.
+Recreation|Activity recreated during configuration change|Local fields may reset|All fields guaranteed persistent|A replacement activity starts with a new instance.
+View models|Configuration changes while a scoped ViewModel survives|Reuse screen state|Rebuild state unconditionally|A ViewModel can outlive a specific activity instance.
+Process death|State kept only in memory|Can be lost|Guaranteed durable|The operating system may reclaim process memory.
+Main thread|A long database operation runs on the UI thread|Interaction stalls|Rendering stays independent|UI work waits behind blocking operations.
+Navigation stack|Detail opened above a list then Back|Return to list|Always close the app|Back typically removes the top destination.
+Flutter Layouts and State|Compose an adaptive expense tracker with reusable widgets.
+Widget composition|Column with two children|Vertical arrangement|Horizontal arrangement|Column lays children along its vertical main axis.
+Flex allocation|Two Expanded children with flex 1 and 3 share 400 pixels|100 and 300|200 and 200|Remaining space follows the flex ratio.
+Local rebuilds|setState changes a selected category|Schedules a rebuild|Updates only storage|The framework needs a new widget description for changed state.
+Lazy lists|ListView.builder for a long feed|Build items as needed|Construct every child immediately|The builder creates entries near the viewport on demand.
+Navigation results|Navigator.pop(context, result)|Returns a result to caller|Pushes a second route|Pop completes the future for the current route.
+React Native App Patterns|Build a cross-platform event directory with accessible mobile controls.
+Text rendering|A visible string in a native layout|Use Text|Use a browser paragraph tag|Native renderers expose platform components.
+Default flex axis|A React Native container with default flexDirection|Column|Row|The default main axis runs vertically.
+Virtualized feeds|Large changing dataset in a feed|Use FlatList|Render all children in ScrollView|Virtualization bounds mounted entries near the visible region.
+Touch affordances|An icon has a small visual footprint|Expand its touch target|Shrink the interactive area|A larger target improves usability without enlarging artwork.
+Platform branching|An interaction differs on iOS and Android|Isolate the variation|Duplicate every screen|A narrow boundary keeps shared logic consistent.
+Swift Value Types and Collections|Implement a small habit history with arrays, dictionaries and optional results.
+Array indexing|let a = [5,7]; a[1]|7|5|Array indices begin at zero.
+Optional lookup|An absent key in a Swift dictionary|nil|Zero|Dictionary lookup returns an optional to represent absence.
+Value semantics|Copy an array then append to the copy|Original length unchanged|Original grows|Arrays present independent value semantics.
+Optional binding|if let value = optional with nil|Branch skipped|Branch receives zero|The conditional binds only a present value.
+Mapping values|[1,2].map { $0 * 3 }|[3,6]|[1,2,3]|Each element is transformed by the closure.
+Offline-First Mobile Data|Support local reading, queued edits and predictable synchronization.
+Local reads|A previously downloaded article opens offline|Use cached content|Require a fresh network call|Local persistence allows disconnected use.
+Pending edits|A user saves while disconnected|Mark as awaiting sync|Claim server confirmation|Local acceptance is separate from remote persistence.
+Stable IDs|An offline item syncs twice|Reuse its original ID|Create a new identity per attempt|A stable identity links repeated deliveries.
+Conflict policy|Two devices edit the same note offline|Preserve both versions for resolution|Silently discard one by default|Conflicting edits may contain distinct useful information.
+Connectivity signals|The device joins Wi-Fi|Verify service response|Assume every request succeeds|Network availability does not prove endpoint reachability.

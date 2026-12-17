@@ -33,14 +33,20 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
-        if (userRepository.findByEmail(request.getEmail()).isPresent()) {
+        if (!"STUDENT".equalsIgnoreCase(request.getRole())) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+        if (request.getPassword().length() < 8 || request.getPassword().getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) {
+            return ResponseEntity.badRequest().build();
+        }
+        if (userRepository.findByEmail(request.getEmail().toLowerCase(Locale.US)).isPresent()) {
             return ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
 
         User user = new User();
         user.setEmail(request.getEmail().toLowerCase(Locale.US));
         user.setPasswordHash(passwordEncoder.encode(request.getPassword()));
-        user.setRole(UserRole.valueOf(request.getRole().toUpperCase(Locale.US)));
+        user.setRole(UserRole.STUDENT);
         userRepository.save(user);
 
         String token = jwtService.generateToken(user);
@@ -50,7 +56,7 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
         User user = userRepository.findByEmail(request.getEmail().toLowerCase(Locale.US)).orElse(null);
-        if (user == null || !passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
+        if (user == null || !user.isActive() || !passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 

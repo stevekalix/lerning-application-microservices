@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS enrollments (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT,
+ user_id BIGINT NOT NULL,
+ course_id BIGINT NOT NULL,
+ progress INT NOT NULL
+);

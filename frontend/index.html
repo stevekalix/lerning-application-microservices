@@ -3,11 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LMS</title>
+    <meta name="description" content="Find courses, keep personal notes and follow your progress in one learning workspace." />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <script>
+      try {
+        const preference = localStorage.getItem('lms_theme')
+        if (preference === 'light' || preference === 'dark') document.documentElement.dataset.preference = preference
+      } catch {}
+      document.documentElement.dataset.theme = document.documentElement.dataset.preference ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    </script>
+    <title>Learning platform</title>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

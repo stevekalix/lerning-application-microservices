@@ -23,6 +23,10 @@ public class Enrollment {
     @Column(nullable = false)
     private int progress;
 
+    public Long lastLessonId;
+    public java.time.LocalDateTime completedAt;
+    public boolean demo;
+
     public Long getId() {
         return id;
     }

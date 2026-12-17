@@ -26,6 +26,19 @@ public class User {
     @Column(nullable = false)
     private UserRole role;
 
+    private String fullName;
+    private boolean active = true;
+    private boolean demo;
+    @Column(insertable = false, updatable = false)
+    private java.time.LocalDateTime createdAt;
+
+    public String getFullName() { return fullName; }
+    public void setFullName(String value) { fullName = value; }
+    public boolean isActive() { return active; }
+    public void setActive(boolean value) { active = value; }
+    public boolean isDemo() { return demo; }
+    public java.time.LocalDateTime getCreatedAt() { return createdAt; }
+
     public Long getId() {
         return id;
     }

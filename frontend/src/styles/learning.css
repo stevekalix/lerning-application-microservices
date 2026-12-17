@@ -1,0 +1,61 @@
+.demo-strip, .demo-tag { color: var(--brand); background: var(--tint); font-size: .8rem; font-weight: 600 }
+.demo-strip { padding: 8px max(3vw, 20px) }
+.demo-tag { display: inline-flex; border-radius: 20px; padding: 3px 9px }
+.subject { font-weight: 650; color: var(--brand); font-size: .82rem }
+.facts, .facts span, .reading small { display: flex; align-items: center; gap: 5px }
+.facts { flex-wrap: wrap; gap: 8px 12px; font-size: .82rem; color: var(--muted) }
+.facts svg { width: 15px; height: 15px }
+.filters select { text-overflow: ellipsis }
+.save-actions { gap: 8px }
+.save-actions .button { padding-inline: 8px; font-size: .85rem; gap: 5px; flex: 1 }
+.save-actions [aria-pressed=true], .option[aria-pressed=true] { background: var(--tint); color: var(--brand); border-color: var(--brand); opacity: 1 }
+.save-actions [aria-pressed=true] svg { fill: currentColor }
+.modules { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr) }
+.modules details { border-radius: 12px; background: var(--surface); border: 1px solid var(--border); overflow: hidden }
+.modules summary { color: var(--heading); padding: 15px 16px; font-size: .94rem }
+.modules summary:hover, .modules summary:focus-visible { color: var(--brand); background: var(--tint) }
+.modules :focus-visible { outline-offset: -3px }
+.modules small { color: var(--muted); white-space: nowrap }
+.modules p { margin: 0 14px 14px }
+.lesson-link { margin: 0; width: 100%; text-align: left; font-size: .9rem; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 16px; border-top: 1px solid var(--border) }
+button.lesson-link:hover, .lesson-link[aria-current] { background: var(--tint); color: var(--brand) }
+.lesson-link[aria-current] { font-weight: 650; box-shadow: inset 3px 0 var(--brand) }
+.study > *, .details-grid > *, .reading { min-width: 0 }
+.curriculum { padding: 18px; max-height: calc(100dvh - 48px); overflow: auto }
+.curriculum .spread { gap: 8px }
+.curriculum .modules summary { font-size: .9rem }
+.curriculum .lesson-link { font-size: .84rem; padding: 12px }
+.reading pre { font-size: .93rem; line-height: 1.7; margin: 0; background: #171e36; color: #e3e9ff; white-space: pre-wrap; overflow-wrap: anywhere }
+.reading pre, .answer { padding: 18px; border-radius: 12px }
+.reading p, .answer p { white-space: pre-wrap }
+.reading video { width: 100%; min-height: 0 }
+.reading small, .management-row p { color: var(--muted) }
+.answer { background: var(--tint) }
+.answer p { color: var(--text); margin-top: 6px }
+.option { justify-content: flex-start; text-align: left; padding: 16px 18px }
+.lesson-controls { gap: 8px }
+.lesson-controls .button { flex: 1; padding-inline: 10px; font-size: .88rem }
+.management-row { padding-block: 14px; gap: 8px }
+.management-row + .management-row { border-top: 1px solid var(--border) }
+.management-row > :first-child { flex: 1 0 min(220px, 100%); min-width: 0 }
+.management-row .actions { gap: 6px }
+.management-row p { font-size: .9rem; margin-top: 5px }
+.modal:has(.editor) { width: min(600px, 94vw) }
+.editor:has(.loading, .empty) [type=submit] { display: none }
+.check-field { display: flex; align-items: center; gap: 10px }
+.check-field input { width: 20px; height: 20px; min-height: 0; accent-color: var(--primary) }
+@media (min-width: 731px) {
+  .admin :is(th, td):last-child { width: 195px }
+  .admin :is(th, td):first-child { width: 48% }
+}
+@media (max-width: 800px) {
+  .details-grid { grid-template-columns: minmax(0, 1fr) }
+  .curriculum { max-height: 48dvh }
+  .filters select:first-child { flex-basis: 100% }
+}
+@media (max-width: 540px) {
+  .lesson-controls .button { font-size: .82rem; padding: 10px 6px; gap: 4px; min-height: 58px }
+  .lesson-controls svg { display: none }
+  .editor .actions { gap: 8px }
+  .editor .button { padding: 11px 12px }
+}

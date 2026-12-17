@@ -1,0 +1,31 @@
+Placement and Interview Preparation
+Coding Interview Problem Solving|Explain a solution from clarifying examples to complexity analysis.
+Clarifying inputs|A duplicate finder receives an empty list|Specify the empty result first|Assume at least one duplicate|Boundary behavior belongs in the problem contract.
+Brute-force baselines|Compare every unordered pair among 4 elements|6 comparisons|16 comparisons|Each pair counts once and an element is not paired with itself.
+Invariant reasoning|During a prefix scan the variable stores the largest seen value|Compare each new value to it|Reset to zero every step|The update must preserve the prefix maximum even for negative inputs.
+Complexity explanation|Two consecutive linear scans|Linear time|Quadratic time|Sequential work adds rather than multiplies.
+Example walkthrough|Testing a maximum finder initialized to zero|Use all negative inputs|Use only positive values|A negative-only case exposes an invalid starting value.
+Java Interview Workshops|Practice explaining Java behavior through short traceable examples.
+Parameter passing|Reassign a method parameter holding an object reference|Caller binding unchanged|Caller variable reassigned|Java passes a copy of the reference value.
+Overloading|Overloads accept Object and String, argument declared Object|Object overload|String overload chosen by runtime content|Compile-time argument types guide overload selection.
+String immutability|String s = "a"; s.concat("b");|s remains a|s becomes ab|Concatenation returns another string without changing the original.
+Equality contracts|Two objects compare equal using equals|Hash codes must agree|Hash codes must differ|Hashed collections require equal keys to share a hash.
+Interface dispatch|Runnable task refers to a concrete job and task.run() is called|Concrete implementation runs|Interface creates a new thread|Dispatch chooses the implementation but a direct call remains synchronous.
+SQL Interview Case Studies|Explain report queries under ties, missing rows and repeated identifiers.
+Second distinct value|Salaries 100,100,80,60|80|100|The question asks for distinct salary levels.
+Unmatched parents|List customers without orders|Left join then test missing order key|Inner join only|An inner join discards the very customers being sought.
+Duplicate discovery|Find emails occurring more than once|GROUP BY email HAVING COUNT(*) > 1|SELECT DISTINCT email alone|A frequency threshold needs the size of each group.
+Null predicates|WHERE deleted_at IS NULL|Find rows without a deletion time|Compare equal to a zero timestamp|Null is tested explicitly and differs from a stored timestamp.
+Deterministic limits|Top three orders when amounts tie|Order by amount then unique ID|Use LIMIT without ordering|The secondary key resolves equally valued rows consistently.
+Portfolio Projects and Technical Storytelling|Prepare a verifiable walkthrough of an engineering project.
+Project framing|A demo opens with a user blocked by slow search|State the task and impact|List libraries without context|A concrete problem explains why the implementation matters.
+Architecture diagrams|A request crosses three services|Label calls and ownership|Draw boxes with no relationships|Connections explain how responsibilities interact.
+Measured outcomes|Latency falls from 200 ms to 150 ms|25 percent reduction|50 percent reduction|The 50 ms saving is a quarter of the original.
+Trade-off discussion|Caching improves latency but introduces stale reads|Explain the freshness policy|Claim no downside|The choice must account for both response time and consistency.
+Reproduction steps|A reviewer wants to run a demo|Document setup and expected result|Assume the author's machine|Explicit prerequisites make the work reproducible.
+Behavioral Interviews for Engineers|Turn team experiences into concise answers supported by evidence.
+Situation framing|An interviewer asks about a difficult release|Give brief context|Spend the whole answer on history|Context prepares the listener for the decision.
+Task ownership|A team shared a migration|Name your specific responsibility|Claim the entire team's effort|Scope makes individual contribution clear.
+Action details|You compared two deployment strategies|Explain the evaluation criteria|Say only that you helped|Criteria reveal how the decision was made.
+Result evidence|The project has no measured speed data|Describe a verified qualitative outcome|Invent an improvement percentage|A credible result must be supported by available evidence.
+Reflection|A handoff failed because expectations differed|Describe a concrete process change|Only assign blame|A follow-up practice shows what changed after the experience.

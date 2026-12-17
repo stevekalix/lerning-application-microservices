@@ -1,71 +1,78 @@
 package com.lms.enrollmentservice.controller;
 
-import com.lms.enrollmentservice.client.CourseClient;
-import com.lms.enrollmentservice.dto.EnrollmentRequest;
-import com.lms.enrollmentservice.dto.ProgressUpdateRequest;
+import com.lms.enrollmentservice.dto.*;
 import com.lms.enrollmentservice.model.Enrollment;
-import com.lms.enrollmentservice.repository.EnrollmentRepository;
+import com.lms.enrollmentservice.model.Study.*;
+import com.lms.enrollmentservice.service.StudyService;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/enrollments")
 public class EnrollmentController {
-    private final EnrollmentRepository enrollmentRepository;
-    private final CourseClient courseClient;
-
-    public EnrollmentController(EnrollmentRepository enrollmentRepository, CourseClient courseClient) {
-        this.enrollmentRepository = enrollmentRepository;
-        this.courseClient = courseClient;
-    }
+    private final StudyService service;
+    public EnrollmentController(StudyService service) { this.service=service; }
+    private long uid(Authentication auth) { return Long.parseLong(auth.getName()); }
 
     @PostMapping
-    public ResponseEntity<Enrollment> enroll(@Valid @RequestBody EnrollmentRequest request, Authentication auth) {
-        Long userId = Long.valueOf(auth.getName());
-        courseClient.getCourse(request.getCourseId());
+    @ResponseStatus(HttpStatus.CREATED)
+    public Enrollment enroll(@Valid @RequestBody EnrollmentRequest request, Authentication auth,
+                             @RequestHeader("Authorization") String token) {
+        return service.enroll(uid(auth),request.getCourseId(),token,false);
+    }
 
-        Enrollment enrollment = new Enrollment();
-        enrollment.setUserId(userId);
-        enrollment.setCourseId(request.getCourseId());
-        enrollment.setProgress(0);
-        Enrollment saved = enrollmentRepository.save(enrollment);
-        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+    @GetMapping("/mine/{courseId}")
+    public boolean exists(@PathVariable long courseId,Authentication auth) {
+        return service.exists(uid(auth),courseId);
     }
 
     @GetMapping("/user/{userId}")
-    public ResponseEntity<List<Enrollment>> listByUser(@PathVariable("userId") Long userId, Authentication auth) {
-        Long requesterId = Long.valueOf(auth.getName());
-        if (!requesterId.equals(userId)) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
-        }
-        return ResponseEntity.ok(enrollmentRepository.findByUserId(userId));
+    @PreAuthorize("hasRole('ADMIN') or #userId.toString() == authentication.name")
+    public List<Enrollment> list(@PathVariable Long userId,@RequestHeader("Authorization") String token) {
+        return service.list(userId,token);
     }
 
-    @PatchMapping("/{id}/progress")
-    public ResponseEntity<Enrollment> updateProgress(
-            @PathVariable("id") Long id,
-            @Valid @RequestBody ProgressUpdateRequest request,
-            Authentication auth) {
-        Long requesterId = Long.valueOf(auth.getName());
+    @PostMapping("/user/{userId}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public Enrollment assign(@PathVariable long userId,@Valid @RequestBody EnrollmentRequest request,
+                             @RequestHeader("Authorization") String token) {
+        return service.enroll(userId,request.getCourseId(),token,true);
+    }
 
-        return enrollmentRepository.findById(id)
-                .map(enrollment -> {
-                    if (!enrollment.getUserId().equals(requesterId)) {
-                        return ResponseEntity.status(HttpStatus.FORBIDDEN).<Enrollment>build();
-                    }
-                    enrollment.setProgress(request.getProgress());
-                    return ResponseEntity.ok(enrollmentRepository.save(enrollment));
-                })
-                .orElse(ResponseEntity.notFound().build());
+    @DeleteMapping("/user/{userId}/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public void remove(@PathVariable long userId,@PathVariable long id) { service.remove(userId,id); }
+
+    @PatchMapping("/{id}/progress")
+    public Enrollment progress(@PathVariable long id, @Valid @RequestBody ProgressUpdateRequest request,
+                               Authentication auth,@RequestHeader("Authorization") String token) {
+        return service.manual(id,uid(auth),request.getProgress(),token);
+    }
+
+    @GetMapping("/{id}/study")
+    public State study(@PathVariable long id,Authentication auth) { return service.state(id,uid(auth)); }
+
+    @PutMapping("/{id}/lessons/{lesson}")
+    public Enrollment visit(@PathVariable long id,@PathVariable long lesson,@RequestBody Visit request,
+                            Authentication auth,@RequestHeader("Authorization") String token) {
+        return service.visit(id,uid(auth),lesson,request.complete(),token);
+    }
+
+    @PutMapping("/{id}/note")
+    public void note(@PathVariable long id,@Valid @RequestBody Note note,Authentication auth) {
+        service.note(id,uid(auth),note.body());
+    }
+
+    @GetMapping("/saved")
+    public List<Saved> saved(Authentication auth) { return service.saved(uid(auth)); }
+
+    @PutMapping("/saved/{course}")
+    public void save(@PathVariable long course,@RequestBody Flags flags,Authentication auth,
+                     @RequestHeader("Authorization") String token) {
+        service.save(uid(auth),course,flags,token);
     }
 }

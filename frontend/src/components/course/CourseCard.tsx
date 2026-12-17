@@ -1,142 +1,62 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Star, Users, Clock, ArrowRight, BookOpen, BarChart } from 'lucide-react';
-import type { Course } from '../../types/course';
-import Badge from '../ui/Badge';
-import { getLevelColor, truncate } from '../../utils/formatters';
+import { ArrowRight, BookOpen, CircleUserRound, CodeXml, Layers, Lightbulb, PenTool, Shapes, Telescope } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import type { Course, Enrollment } from '../../types/course'
+import { courseStatus, studyLink } from '../../utils/learning'
+import { CourseFacts } from './Library'
 
-interface CourseCardProps {
-  course: Course;
-  progress?: number;
-  enrolled?: boolean;
+const artwork = [BookOpen, CodeXml, PenTool, Telescope, Shapes, Layers, Lightbulb]
+
+export function Cover({ id }: { id: number }) {
+  const Icon = artwork[id % artwork.length]
+  return <div className={`cover cover-${id % 5}`} aria-hidden="true">
+    <svg viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice">
+      <circle cx="3" cy="5" r="95" fill="currentColor" opacity=".16" />
+      <circle cx="340" cy="146" r="95" fill="currentColor" opacity=".18" />
+      <path d="M-10 132Q62 45 150 100T379 52M-10 147Q62 60 150 115T379 67M-10 162Q62 75 150 130T379 82" stroke="currentColor" opacity=".35" fill="none" />
+      <g fill="#fff"><path d="M89 49q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10M265 80q0 14 14 14-14 0-14 14 0-14-14-14 14 0 14-14" />
+      <circle cx="108" cy="118" r="3"/><circle cx="245" cy="37" r="3"/></g>
+    </svg>
+    <span><Icon size={42} strokeWidth={1.7} /></span>
+  </div>
 }
 
-const categoryColors: Record<string, string> = {
-  Backend: 'from-blue-500/20 to-indigo-500/20',
-  Frontend: 'from-cyan-500/20 to-blue-500/20',
-  DevOps: 'from-orange-500/20 to-amber-500/20',
-  Cloud: 'from-purple-500/20 to-violet-500/20',
-  Database: 'from-emerald-500/20 to-teal-500/20',
-  Mobile: 'from-pink-500/20 to-rose-500/20',
-};
+export function ProgressBar({ value, label = 'Course progress' }: { value: number; label?: string }) {
+  return <div className="progress-block">
+    <div className="spread"><span>{courseStatus(value)}</span><strong>{value}%</strong></div>
+    <div className="track" role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
+      <div style={{ width: value + '%' }} className={value === 100 ? 'finished' : ''} />
+    </div>
+  </div>
+}
 
-const categoryIconColor: Record<string, string> = {
-  Backend: 'text-blue-400',
-  Frontend: 'text-cyan-400',
-  DevOps: 'text-orange-400',
-  Cloud: 'text-purple-400',
-  Database: 'text-emerald-400',
-  Mobile: 'text-pink-400',
-};
+export function Instructor({ name }: { name: string }) {
+  return <div className="instructor"><CircleUserRound size={17} />{name}</div>
+}
 
-const CourseCard: React.FC<CourseCardProps> = ({ course, progress, enrolled = false }) => {
-  const gradientClass = categoryColors[course.category] || 'from-indigo-500/20 to-violet-500/20';
-  const iconColorClass = categoryIconColor[course.category] || 'text-indigo-400';
-
-  return (
-    <motion.div
-      whileHover={{ y: -6 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-      className="group relative flex flex-col bg-[#111827] border border-white/5 rounded-2xl overflow-hidden hover:border-indigo-500/30 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-300"
-    >
-      {/* Thumbnail */}
-      <div className={`relative h-44 bg-gradient-to-br ${gradientClass} overflow-hidden`}>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <BookOpen className={`w-16 h-16 ${iconColorClass} opacity-30`} />
-        </div>
-        {/* Category badge */}
-        <div className="absolute top-3 left-3">
-          <Badge variant="info" className="backdrop-blur-sm bg-black/30 border-white/20 text-white text-xs">
-            {course.category}
-          </Badge>
-        </div>
-        {/* Level badge */}
-        <div className="absolute top-3 right-3">
-          <Badge variant={getLevelColor(course.level)} className="backdrop-blur-sm bg-black/30">
-            {course.level === 'BEGINNER' ? 'Beginner' : course.level === 'INTERMEDIATE' ? 'Intermediate' : 'Advanced'}
-          </Badge>
-        </div>
-        {/* Progress bar if enrolled */}
-        {enrolled && progress !== undefined && (
-          <div className="absolute bottom-0 left-0 right-0 h-1 bg-black/40">
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: `${progress}%` }}
-              transition={{ duration: 1, ease: 'easeOut', delay: 0.2 }}
-              className="h-full bg-indigo-500"
-            />
-          </div>
-        )}
+export function CourseCard({ course, enrollment, learning = false }: { course: Course; enrollment?: Enrollment; learning?: boolean }) {
+  const url = '/courses/' + course.courseId
+  const action = learning ? (enrollment?.progress === 100 ? 'Review course' : 'Continue learning') : 'View course'
+  return <article className="panel course-card">
+    <div className="cover-wrap"><Cover id={course.courseId} />
+      {enrollment && <span className="badge">Enrolled</span>}
+    </div>
+    <div className="course-copy">
+      {course.category && <span className="subject">{course.category}</span>}
+      <h3><Link to={url}>{course.title}</Link></h3><Instructor name={course.instructor} />
+      <CourseFacts course={course} />
+      {!learning && <p>{course.description}</p>}
+      <div className="course-tail">
+        {enrollment && <ProgressBar value={enrollment.progress} label={course.title} />}
+        {enrollment?.completedAt && <small>Completed {new Date(enrollment.completedAt).toLocaleDateString()}</small>}
+        <Link className={learning ? 'button' : 'button secondary'} to={learning && enrollment ? studyLink(enrollment) : url}>{action}<ArrowRight /></Link>
       </div>
+    </div>
+  </article>
+}
 
-      {/* Content */}
-      <div className="flex flex-col flex-1 p-5">
-        <h3 className="font-semibold text-white text-base leading-snug mb-2 group-hover:text-indigo-300 transition-colors">
-          {truncate(course.title, 55)}
-        </h3>
-        <p className="text-sm text-slate-400 leading-relaxed mb-4 line-clamp-2">
-          {truncate(course.description, 100)}
-        </p>
-
-        {/* Instructor */}
-        <div className="flex items-center gap-2 mb-4">
-          <div className="w-6 h-6 rounded-full bg-gradient-to-br from-indigo-400 to-violet-500 flex items-center justify-center text-[10px] font-bold text-white">
-            {course.instructor.charAt(0)}
-          </div>
-          <span className="text-xs text-slate-400">{course.instructor}</span>
-        </div>
-
-        {/* Stats */}
-        <div className="flex items-center gap-4 text-xs text-slate-500 mb-4">
-          <div className="flex items-center gap-1">
-            <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-            <span className="text-amber-400 font-medium">{course.rating}</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <Users className="w-3.5 h-3.5" />
-            <span>{course.totalStudents.toLocaleString()}</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <Clock className="w-3.5 h-3.5" />
-            <span>{course.duration}</span>
-          </div>
-        </div>
-
-        {/* Progress indicator if enrolled */}
-        {enrolled && progress !== undefined && (
-          <div className="mb-4">
-            <div className="flex items-center justify-between mb-1.5">
-              <div className="flex items-center gap-1.5 text-xs text-slate-400">
-                <BarChart className="w-3.5 h-3.5" />
-                Progress
-              </div>
-              <span className="text-xs font-semibold text-indigo-400">{progress}%</span>
-            </div>
-            <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
-              <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: `${progress}%` }}
-                transition={{ duration: 1, ease: 'easeOut' }}
-                className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full"
-              />
-            </div>
-          </div>
-        )}
-
-        {/* CTA */}
-        <div className="mt-auto">
-          <Link
-            to={`/courses/${course.id}`}
-            className="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-white/5 hover:bg-indigo-600 text-sm font-medium text-slate-300 hover:text-white transition-all duration-200 group/btn"
-          >
-            <span>{enrolled ? 'Continue Learning' : 'View Course'}</span>
-            <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
-          </Link>
-        </div>
-      </div>
-    </motion.div>
-  );
-};
-
-export default CourseCard;
+export function MissingCourse({ item }: { item: Enrollment }) {
+  return <article className="panel padded stack">
+    <h3>Course #{item.courseId} is unavailable</h3><p>It may have been removed from the catalog.</p>
+    <ProgressBar value={item.progress} />
+  </article>
+}

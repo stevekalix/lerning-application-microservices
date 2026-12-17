@@ -1,0 +1,37 @@
+Cloud Computing
+Cloud Resource Planning|Estimate compute capacity and storage needs for a hosted reporting service.
+Compute time|Three instances run for four hours each|12 instance hours|7 instance hours|Usage accumulates across all running instances.
+Storage growth|20 GB added weekly for five weeks|100 GB added|25 GB added|A constant rate scales with time.
+Elastic capacity|Peak demand doubles for one hour|Scale for the temporary peak|Require a permanent doubling|Elastic resources can track changing demand.
+Resource tags|A team shares several environments|Tag owner and environment|Group only by VM size|Attribution requires information about ownership.
+Idle resources|A stopped instance retains a provisioned disk|Storage still allocated|Disk necessarily deleted|Persistent storage has a lifecycle independent of compute.
+Object Storage Applications|Build an archive with stable keys, metadata and version-aware retrieval.
+Object identity|Two uploads to different keys with the same filename suffix|Distinct objects|Automatic collision|The complete key identifies an object within a bucket.
+Prefixes|Keys reports/a and reports/b|Shared prefix reports/|Same object|Prefix matching groups related names.
+Content types|JSON payload served as application/json|JSON media type|Image media type|The type describes how recipients interpret the bytes.
+Version retention|Two versions retained for one key|Prior bytes recoverable|Only latest bytes exist|Versioning keeps separate stored revisions.
+Lifecycle expiration|Delete after 30 days with a 90-day retention need|Policy too short|Policy meets requirement|The removal threshold precedes the required retention period.
+Cloud Networking Essentials|Trace a request through subnets, name resolution and load balancing.
+IPv4 prefixes|A /24 IPv4 network|256 total addresses|24 total addresses|Eight remaining bits represent 256 combinations before reservations.
+Name resolution|Client queries an A record|IPv4 address|TCP port|An A record maps a name to an IPv4 address.
+Load balancing|Six equal requests distributed round robin across three healthy targets|Two per target|Three per target|The scheduler cycles through each eligible destination.
+Health probes|A backend fails readiness checks|Exclude from new traffic|Send all new requests there|Readiness indicates whether a target can serve traffic.
+Zone diversity|All replicas reside in one failure zone|Shared failure risk|Independent zone resilience|A single zone outage can affect every replica.
+Serverless Workflow Design|Coordinate image processing events using short tasks and durable state.
+Invocation totals|Ten events each trigger three tasks|30 invocations|13 invocations|Fan-out multiplies task count by events.
+Cold initialization|Runtime starts before first handler request|Adds startup latency|Always reduces latency|Initialization consumes time before useful work.
+Stateless execution|Two invocations run on different instances|Use durable shared state|Depend on prior local memory|A later invocation need not reuse a runtime.
+Retry identities|One input arrives twice|Use the same operation key|Create two distinct invoices|Stable identity permits idempotent processing.
+Timeout boundaries|A 90-second job has a 30-second runtime cap|Split or move work|Expect uninterrupted completion|A task must fit within its execution window.
+Cloud Recovery Engineering|Plan backup and restore experiments for a document service.
+Recovery point|Last usable backup at 10:00 and incident at 10:15|15 minutes at risk|15 hours at risk|The age of the latest restorable point bounds recent loss.
+Recovery time|Incident at 11:00 and restoration at 11:40|40 minutes|100 minutes|Elapsed downtime is the interval between these times.
+Restore testing|Backup created but never restored|Recovery unverified|Restore guaranteed|Creation alone does not exercise the recovery path.
+Replication limits|Accidental deletion replicates immediately|Retain independent recovery points|Treat live replica as history|A mirror can propagate unwanted changes.
+Runbook rehearsal|A recovery step depends on one unavailable person|Document shared handoff|Ignore dependency|Operational dependencies can delay restoration.
+Cloud Cost Analysis|Compare deployment options using usage totals and sensitivity checks.
+Unit economics|120 units of cost for 600 jobs|0.2 per job|5 per job|Divide total cost by successful workload units.
+Transfer volumes|500 downloads of 2 MB|1000 MB|250 MB|Each download sends another copy.
+Baseline spend|Fixed 20 plus 3 per request for ten requests|50|230|Only the variable charge scales with request count.
+Utilization|A processor busy 15 of 60 minutes|25 percent|75 percent|The occupied time fraction measures utilization.
+Scenario comparisons|Two plans have equal compute rates but different transfer fees|Compare the full workload|Prices are identical|Compute is only one cost component.

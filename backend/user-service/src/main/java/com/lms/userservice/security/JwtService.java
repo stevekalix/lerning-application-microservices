@@ -28,6 +28,8 @@ public class JwtService {
         return Jwts.builder()
                 .setSubject(String.valueOf(user.getId()))
                 .claim("email", user.getEmail())
+                .claim("name", user.getFullName())
+                .claim("demo", user.isDemo())
                 .claim("role", user.getRole().name())
                 .setIssuedAt(now)
                 .setExpiration(new Date(now.getTime() + expirationMs))
