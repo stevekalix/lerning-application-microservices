@@ -16,9 +16,11 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @Component
 public class JwtAuthFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
+    private final com.lms.userservice.repository.UserRepository users;
 
-    public JwtAuthFilter(JwtService jwtService) {
+    public JwtAuthFilter(JwtService jwtService, com.lms.userservice.repository.UserRepository users) {
         this.jwtService = jwtService;
+        this.users = users;
     }
 
     @Override
@@ -30,6 +32,8 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             try {
                 Claims claims = jwtService.parseToken(token);
                 String role = claims.get("role", String.class);
+                var current = users.findById(Long.valueOf(claims.getSubject())).orElseThrow();
+                if (!current.isActive() || !current.getRole().name().equals(role)) throw new IllegalArgumentException();
                 UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
                         claims.getSubject(),
                         null,

@@ -1,0 +1,61 @@
+Java Development
+Java Foundations for Order Processing|Build a checkout calculator that handles quantities, discounts and missing products.
+Integer division|7 / 2|3|3.5|Two int operands discard the fractional part before assignment.
+Promotion|7 / 2.0|3.5|3|A double operand promotes both sides before division.
+String comparison|new String("tea").equals("tea")|true|false|equals compares content even when objects differ.
+Short circuits|count = 0, count != 0 && total / count > 2|false|ArithmeticException|A false left operand skips the right side of AND.
+Switch expressions|switch (size) { case "L" -> 3; default -> 1; } with size "M"|1|3|The default branch handles every unmatched label.
+Object Design for Library Systems|Model book loans, reservations and fines using explicit domain boundaries.
+Record equality|record Book(int id) {} then new Book(2).equals(new Book(2))|true|false|A record compares its components by value.
+Defensive copying|Snapshot = List.copyOf(loans), then loans.clear()|Snapshot keeps its entries|Snapshot empties|Copying isolates the list structure from later source mutations.
+Dynamic dispatch|Loan loan = new ExtendedLoan(); loan.days() with days overridden|ExtendedLoan implementation|Loan implementation|Runtime type selects the overridden instance method.
+Static members|Two instances increment the same static int counter initially zero|2|1|A static field belongs to the class rather than individual instances.
+Constructor invariants|if (days < 0) throw new IllegalArgumentException() with days = 0|Accepted|Rejected|Zero lies on the permitted side of a strict lower bound.
+Collections for Inventory Services|Choose collections for stock checks, warehouse queues and duplicate shipments.
+Set membership|Set<Integer> ids = new HashSet<>(); ids.add(4); ids.add(4)|One element|Two elements|Set equality collapses duplicates.
+Map replacement|stock.put("A",3); stock.put("A",5)|5|8|put replaces the value associated with the key.
+Atomic aggregation|counts.merge("A",2,Integer::sum) with A already 3|5|2|merge combines existing and supplied values through the function.
+Deque ordering|q.addLast("a"); q.addLast("b"); q.removeFirst()|a|b|Removing at the opposite end implements FIFO.
+Sorted lookup|new TreeSet<>(List.of(7,2,4)).ceiling(3)|4|2|Ceiling selects the smallest key at least as large as the argument.
+Stream Pipelines for Finance Reports|Summarize ledger entries without mutating transaction history.
+Filtering|Stream.of(1,2,3).filter(n -> n > 1).count()|2|3|Only elements matching the predicate reach count.
+Mapping|Stream.of("AB","C").map(String::length).toList()|[2,1]|[3]|Mapping preserves one output per input.
+Flattening|Stream.of(List.of(1,2),List.of(3)).flatMap(List::stream).count()|3|2|flatMap concatenates each nested stream.
+Reduction|Stream.<Integer>empty().reduce(0,Integer::sum)|0|Missing value|The identity supplies a result even without elements.
+Encounter order|List.of(8,1,4).stream().findFirst().get()|8|1|findFirst respects encounter order without sorting.
+Java Exceptions and File Importers|Build a resilient CSV importer with actionable diagnostics.
+Checked exceptions|Files.readString(path) in a method without catch or throws|Compile error|Empty string|IOException must be handled or declared.
+Parsing failures|Integer.parseInt("4x")|NumberFormatException|4|The entire string must represent an integer.
+Resource cleanup|try (var reader = Files.newBufferedReader(path)) { return reader.readLine(); }|Reader closes|Reader stays open|Try with resources closes on both normal and abrupt exit.
+Exception chaining|new IOException("Row 4", cause).getCause()|Original cause|null|A cause preserves context while the outer message names the failed operation.
+Empty fields|"a,b,".split(",", -1).length|3|2|A negative split limit retains trailing empty fields.
+Concurrency for Job Schedulers|Coordinate background workers and protect shared job counters.
+Thread lifecycle|new Thread(task).run()|Runs on caller|Creates worker|Only start schedules a new thread.
+Atomic counters|new AtomicInteger(4).getAndIncrement()|Returns 4|Returns 5|This method returns the value from before the increment.
+Mutual exclusion|Two methods synchronize on the same instance|One enters at a time|Both enter together|A monitor admits only one owning thread at a time.
+Visibility|volatile int n then two concurrent n++ operations|A lost update is possible|Always increments twice|Volatile exposes writes but increment also reads the prior value.
+Future completion|CompletableFuture.completedFuture(3).thenApply(n -> n*2).join()|6|3|The dependent stage transforms the completed result.
+Spring Boot REST Services|Design a ticket API with typed request validation and predictable HTTP responses.
+Route variables|GET /tickets/7 matched by /tickets/{id}|id equals 7|id is empty|A path variable captures one matching URL segment.
+Query defaults|@RequestParam(defaultValue="10") int size with no size|10|0|The declared default applies when the query value is absent.
+Bean validation|@NotBlank String title with three spaces|Validation failure|Valid title|Whitespace alone does not satisfy NotBlank.
+Creation status|ResponseEntity.created(location).build()|201|200|The builder signals resource creation and supplies its location.
+Dependency injection|One constructor requiring a missing service bean|Startup fails|A null is injected|Required dependencies are resolved when the component is built.
+Persistence with JPA and Hibernate|Map customer orders and control query volume across repository boundaries.
+Entity identity|entityManager.find(Order.class, 9L) for an absent row|null|New Order|find returns null when no entity matches the key.
+Dirty checking|A managed order changes inside a committed write transaction|Update on flush|No update without save|Hibernate tracks changes to managed persistent fields.
+Lazy collections|Uninitialized lazy lines accessed after closing the session|Initialization failure|Automatic new transaction|A detached proxy cannot fetch missing data itself.
+Fetch joins|select distinct o from Order o left join fetch o.lines|Keeps empty orders|Drops empty orders|A left join retains parents without matching rows.
+Optimistic locking|Two transactions update the same original @Version|One update conflicts|Both silently overwrite|The update predicate includes the original version.
+JVM Performance Diagnostics|Investigate allocations, pauses and slow requests with controlled measurements.
+Allocation rates|300 MB allocated over 6 seconds|50 MB/s|1800 MB/s|Divide allocated bytes by elapsed time.
+Retained objects|A static list still references discarded jobs|Jobs remain reachable|Jobs can be collected|A strong path from a live root prevents reclamation.
+Percentiles|100 sorted durations with nearest-rank p95|95th value|Arithmetic mean|Nearest rank rounds the requested cumulative count up.
+Warmup|First run includes class loading and compilation|Separate warmup|Use only first run|Steady-state comparisons exclude one-off startup work.
+Heap budgeting|Heap cap 256 MiB plus 80 MiB native usage|336 MiB combined|256 MiB combined|A heap limit excludes native allocations and thread stacks.
+Java Date and Money Modeling|Generate subscription invoices across currencies and calendar boundaries.
+Decimal construction|new BigDecimal("0.10").add(new BigDecimal("0.20"))|0.30|0.30000000000000004|Decimal strings preserve exact fractional values.
+Rounding mode|new BigDecimal("2.5").setScale(0,RoundingMode.HALF_EVEN)|2|3|A tie resolves to the nearest even integer.
+Scale comparison|new BigDecimal("1.0").compareTo(new BigDecimal("1"))|0|1|Numeric comparison ignores scale differences.
+Month boundaries|LocalDate.of(2024,1,31).plusMonths(1)|2024-02-29|2024-03-02|An invalid day is adjusted to the last day of the target month.
+Elapsed time|Duration.between(instant,instant.plusSeconds(90)).toMinutes()|1|1.5|Whole-minute conversion truncates smaller units.

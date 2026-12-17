@@ -1,0 +1,37 @@
+Database Management
+SQL for Business Reporting|Answer revenue and retention questions from order tables.
+Counting nulls|COUNT(price) across 2, NULL, 4|2|3|Column counts ignore null values.
+Grouping|GROUP BY city on Oslo, Lima, Oslo|Two groups|Three groups|Equal keys contribute to one group.
+Aggregate filters|Keep groups with SUM(amount)>100|HAVING|WHERE|Group predicates run after aggregation.
+Distinct values|SELECT DISTINCT region for N,N,S|Two rows|Three rows|Duplicate projected rows collapse.
+Sort direction|ORDER BY price DESC for 4,9,2|9 first|2 first|Descending order places larger values before smaller values.
+Relational Modeling for Commerce|Represent orders, products and addresses without conflicting copies.
+Primary keys|Insert a second row with the same primary key|Rejected|Silently replaces first row|A primary key uniquely identifies each row.
+Foreign keys|Required customer reference has no parent row|Rejected|Creates customer automatically|Referential integrity requires an existing parent.
+Many-to-many mappings|An order contains products and products occur on many orders|Add order lines|Store one order ID per product|An associative table represents each pairing.
+Partial dependencies|Product name depends only on product ID within an order line|Move to products|Repeat for every order|Attributes depending on only part of a composite key create update anomalies.
+Uniqueness|UNIQUE(shop_id,sku) with the same SKU in different shops|Allowed|Always rejected|The constraint evaluates the combined pair.
+MySQL Query Optimization|Interpret access paths and design indexes for frequent lookups.
+Index prefixes|Index on (team,created_at) with equality on team|Leading key usable|Index cannot help|Sorted entries for the first key form a contiguous range.
+Covering indexes|All selected and filtered columns occur in an index|Index-only access possible|Full scan mandatory|The query can be answered from index entries.
+Range predicates|created_at >= start AND created_at < end|Half-open interval|Both endpoints included|The exclusive upper bound avoids overlap between periods.
+Selectivity|A filter matches 10 of 10000 rows|0.1 percent|10 percent|Matching fraction is matches divided by total rows.
+Execution plans|EXPLAIN shows an estimated row count|Optimizer estimate|Guaranteed runtime count|Estimates depend on statistics and can differ from execution.
+Transactions and Isolation|Protect account transfers from partial writes and concurrent edits.
+Rollback|Both balance changes are rolled back|Original balances restored|First debit remains|Transactional changes become durable together on commit.
+Dirty reads|A query reads another transaction's uncommitted update|Dirty read|Phantom row|The value could still be rolled back.
+Nonrepeatable reads|The same row changes between two reads in one transaction|Nonrepeatable read|Duplicate key|A second read observes a different committed value.
+Lock ordering|All transfers lock account IDs in ascending order|Reduces circular waits|Requires global serialization|Consistent ordering removes opposing acquisition orders for these locks.
+Version checks|UPDATE orders SET version=4 WHERE id=7 AND version=3 affects zero rows|Version or ID mismatch|Confirmed update|A failed predicate changes no record.
+Document Database Design|Choose document boundaries for a content publishing system.
+Embedding|Small address read with every author|Consider embedding|Always require an extra query|Co-read bounded values benefit from locality.
+References|An author owns millions of posts|Reference author from posts|Keep one unlimited posts array|Unbounded arrays cause growing document costs.
+Projections|Only article titles needed|Return the title field|Transfer entire bodies|A projection reduces payload size.
+Schema evolution|Old documents lack a new optional field|Provide a read default|Assume every record migrated|Mixed versions remain readable with explicit defaults.
+Conditional updates|Increment stored count by one in one atomic operation|Avoid read-modify-write gap|Require separate client read|Server-side increments apply to the current stored value.
+Analytical SQL and Windows|Compare trends within customer cohorts without losing detail rows.
+Row numbers|ROW_NUMBER() over three ordered rows|1,2,3|One aggregate row|A window assigns a value to every input row.
+Ranking ties|RANK on descending scores 9,9,7|1,1,3|1,1,2|Rank leaves a gap after tied rows.
+Dense ranking|DENSE_RANK on 9,9,7 descending|1,1,2|1,1,3|Consecutive distinct values receive consecutive positions.
+Previous values|LAG(total) on ordered totals 4,7,8 at the last row|7|8|Lag reads the previous row within the partition.
+Running sums|SUM over unbounded preceding through current row for 2,3,4|2,5,9|9,9,9|The frame expands one row at a time.

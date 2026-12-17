@@ -1,0 +1,49 @@
+Python Development
+Practical Python for Everyday Automation|Turn messy filenames and repeated tasks into a predictable command-line workflow.
+Slicing|"invoice.csv"[:-4]|invoice|invoice.|The negative endpoint counts from the right and excludes the final four characters.
+Unpacking|head, *tail = [1,2,3]|tail is [2,3]|tail is 3|The starred target gathers all remaining values.
+Iteration|list(range(2,7,2))|[2,4,6]|[2,4,6,8]|The stop value is exclusive.
+Truth testing|bool("False")|True|False|Nonempty strings are truthy regardless of their spelling.
+Filename suffix|Path("a.tar.gz").suffix|.gz|.tar.gz|The suffix property returns only the final extension.
+Python Data Models and Protocols|Create predictable value objects for a parcel tracking library.
+Dataclasses|@dataclass with fields x and y and default equality|Compares fields|Only compares identity|Generated equality compares instances of the same class by field values.
+Representation|repr("box")|Quoted text|Bare text|repr exposes a developer-oriented representation including quotes.
+Length protocol|len(box) invokes which method?|__len__|__size__|The built-in dispatches through the length protocol.
+Context managers|Leaving a successful with block|Calls __exit__|Calls __del__|A context manager has an explicit exit hook.
+Hash stability|A mutable list used as a dictionary key|TypeError|Key accepted|Lists cannot guarantee stable hash values while changing.
+Generators and Memory-Efficient Python|Process large log files with a bounded working set.
+Deferred execution|g = (n*n for n in range(5))|Values computed on demand|List allocated immediately|A generator expression defers production until iteration.
+Iterator exhaustion|it = iter([1]); next(it); list(it)|[]|[1]|The cursor already consumed the only value.
+Delegation|yield from [2,3]|Two separate values|One nested list|Delegation forwards each result of the inner iterator.
+Bounded reads|list(islice(count(5),3))|[5,6,7]|[5,6,7,8]|islice stops after three items.
+Short circuit|any(x > 0 for x in [1,0,0])|Stops at 1|Reads all three|One true item proves the existential condition.
+Pandas for Sales Analytics|Clean a sales extract and compare regional revenue with missing observations.
+Null handling|Series([2,None,4]).mean()|3|2|The default mean excludes missing values.
+Label selection|df.loc["a":"c"] with labels a,b,c|Three rows|Two rows|Label slicing includes both endpoints.
+Position selection|df.iloc[0:2]|First two rows|First three rows|Positional slicing excludes the upper bound.
+Grouped totals|North has sales 3 and 7, groupby region then sum|10|5|Summation adds both records in a group.
+Join cardinality|Two left keys A and three right keys A in an inner merge|Six rows|Three rows|Each matching pair contributes one result.
+FastAPI for Typed Web APIs|Build a validated appointment API with explicit request and response shapes.
+Path typing|slot_id declared int receives abc|422 validation response|Handler receives a string|Request validation runs before the endpoint body.
+Optional parameters|limit declared int = 25 with no query argument|25|None|An explicit default fills the missing value.
+Response models|A declared output model omits an internal field|Field excluded|Field always returned|Response serialization selects fields defined by the public model.
+Dependency reuse|Two parameters depend on the same cached dependency in one request|One evaluation|Two evaluations|Dependency results are reused within a request by default.
+Failure responses|raise HTTPException(status_code=404)|Request ends with 404|Handler execution continues|Raising the exception transfers control to an error handler.
+Asynchronous Python Workers|Coordinate I/O tasks with timeouts, cancellation and bounded parallelism.
+Coroutine calls|Calling async def work() without await|Coroutine object|Completed result|Calling an async function constructs pending work.
+Task scheduling|asyncio.create_task(work())|Scheduled work|A blocking join|The loop can advance the coroutine on a later turn.
+Result ordering|asyncio.gather(slow(), fast())|Slow result first|Fast result first|Gather returns results in argument order.
+Concurrency caps|Semaphore(3) protects five pending operations|At most three inside|All five inside|Each entrant holds a permit until release.
+Cooperative waits|await asyncio.sleep(0)|Yields control|Blocks the event loop|The suspended task lets other ready tasks run.
+Scientific Computing with NumPy|Use array operations to calibrate readings from a sensor network.
+Array dimensions|np.zeros((3,4)).size|12|7|Size is the product of axis lengths.
+Broadcasting|Shapes (2,3) and (3,) added|Shape (2,3)|Shape (2,6)|The trailing dimensions agree and the vector repeats across rows.
+Reduction axes|np.ones((2,3)).sum(axis=0)|[2,2,2]|[3,3]|Axis zero is collapsed while columns remain.
+Boolean masks|a = np.array([1,4,6]); a[a>3]|[4,6]|[1,4]|Only positions with true mask entries are selected.
+Views and copies|b = a[1:]; b[0] = 9|a[1] changes|a remains unchanged|Basic slicing shares the underlying array buffer.
+Python Packaging and CLI Tools|Package an installable reporting utility with testable command-line behavior.
+Module execution|python -m report|Runs the module entry point|Installs the package|The m flag locates a module on the import path and runs it.
+Argument parsing|argparse with type=int and input 42|Integer 42|String 42|The declared converter processes the input token.
+Exit status|raise SystemExit(0)|Success status|Failure status|Shell conventions reserve zero for successful termination.
+Virtual environments|Install a library inside an isolated venv|Local environment changes|All interpreters change|Each environment maintains its own installation directory.
+Project metadata|[project.scripts] report = "reports.cli:main"|Creates a command on installation|Runs main during import|The entry point maps a command name to a callable.

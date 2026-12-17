@@ -1,36 +1,12 @@
-import React from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import { useAuth, useUser } from '../context/AuthContext'
 
-interface ProtectedRouteProps {
-  children: React.ReactNode;
-  requiredRole?: 'STUDENT' | 'ADMIN';
+export function ProtectedRoute() {
+  const user = useAuth()
+  const { pathname, search } = useLocation()
+  return user ? <Outlet /> : <Navigate to="/login" replace state={{ from: pathname + search }} />
 }
 
-const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children, requiredRole }) => {
-  const { isAuthenticated, isLoading, user } = useAuth();
-  const location = useLocation();
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-[#080B12] flex items-center justify-center">
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-10 h-10 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
-          <p className="text-slate-400 text-sm">Loading...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!isAuthenticated) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
-  }
-
-  if (requiredRole && user?.role !== requiredRole) {
-    return <Navigate to="/403" replace />;
-  }
-
-  return <>{children}</>;
-};
-
-export default ProtectedRoute;
+export function AdminRoute() {
+  return useUser().role === 'ADMIN' ? <Outlet /> : <Navigate to="/dashboard" replace />
+}

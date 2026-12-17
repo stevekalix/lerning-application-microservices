@@ -1,0 +1,25 @@
+System Design
+Designing a URL Shortener|Estimate identifiers, routing and storage for a compact link service.
+Identifier space|Four characters from ten symbols with repetition|10000 keys|40 keys|Each position multiplies the number of possible strings.
+Collision handling|A generated short key already exists|Allocate a different key|Overwrite another link|A uniqueness constraint protects existing mappings.
+Redirect semantics|A destination may change next week|Temporary redirect|Promise permanent mapping|Temporary routing avoids promising a stable permanent destination.
+Read amplification|Each redirect triggers three storage reads at 100 requests per second|300 reads per second|100 reads per second|Each request multiplies downstream work.
+Link expiration|A link passes its configured end time|Stop resolving the mapping|Refresh automatically on every read|Expiry defines a time limit on resolution.
+Scalable Notification Systems|Design a preference-aware notification service with reliable delivery tracking.
+Fan-out|One event reaches eight recipients|Eight delivery records|One recipient record|Each recipient can have a different outcome.
+Preference checks|User opts out of optional reminders|Suppress the reminder|Send every channel|User preferences constrain eligible deliveries.
+Retry accounting|Delivery succeeds on attempt three|Two previous failures|Three previous failures|The final attempt is successful.
+Per-user ordering|Two updates concern one account|Group by recipient key|Group by message length|A common partition can preserve order for related events.
+Delivery states|A provider accepts a message|Accepted for processing|Recipient definitely read it|Transport acceptance does not establish user engagement.
+Distributed Data Consistency|Choose consistency guarantees for shared lists and replicated counters.
+Replication lag|A replica is five seconds behind|A recent write may be absent|All reads always current|Asynchronous propagation introduces a visibility delay.
+Read your writes|A user immediately checks an edited profile|Show at least their own update|Allow an older value by definition|Session guarantees order that user's reads after their writes.
+Quorum intersection|Five replicas with read set three and write set three|At least one overlap|Sets can be disjoint|Two sets totaling six memberships cannot be disjoint within five replicas.
+Conflict detection|Two updates use the same previous version|Use conditional updates|Ignore version mismatch|Only an unchanged version should permit replacement.
+Commutative operations|Apply increments of 2 and 3 once each in either order|Same total|Different totals|Integer addition commutes when both operations apply once.
+Media Feed Architecture|Compare push, pull and hybrid approaches to a personalized feed.
+Fan-out on write|One publication copied into 500 inboxes|500 inbox writes|One inbox write|Precomputing feeds shifts work to publication time.
+Fan-out on read|Merge posts from followed accounts during retrieval|Higher read work|No read processing|Each request combines multiple source streams.
+Hot partitions|One account attracts most traffic|Uneven shard load|Perfect balance guaranteed|Skewed keys can concentrate demand.
+Cursor stability|A new post arrives before requesting the next page|Continue from a stable key|Assume offsets remain identical|Recent inserts shift positions in an offset-based list.
+Cache freshness|A cached feed refreshes every minute|Recent items can be delayed|Always immediately current|Periodic refresh trades freshness for less source work.

@@ -1,11 +1,11 @@
 com\lms\userservice\UserServiceApplication.class
-com\lms\userservice\controller\AuthController.class
 com\lms\userservice\model\UserRole.class
 com\lms\userservice\security\JwtService.class
 com\lms\userservice\dto\RegisterRequest.class
 com\lms\userservice\model\User.class
-com\lms\userservice\config\SecurityConfig.class
 com\lms\userservice\repository\UserRepository.class
 com\lms\userservice\dto\LoginRequest.class
 com\lms\userservice\security\JwtAuthFilter.class
 com\lms\userservice\dto\AuthResponse.class
+com\lms\userservice\controller\AuthController.class
+com\lms\userservice\config\SecurityConfig.class

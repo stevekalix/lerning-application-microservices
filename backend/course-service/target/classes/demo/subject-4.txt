@@ -1,0 +1,49 @@
+Backend Development
+HTTP API Design and Versioning|Specify an order service with stable resource identifiers and retry semantics.
+Resource naming|GET /orders/8|One order|Order collection|The final path segment identifies an individual resource.
+Idempotence|Repeat identical PUT replacement requests|Same intended final state|One new resource per retry|Replacement targets the same resource each time.
+Creation response|A request creates a new order immediately|201 Created|204 required|Creation has its own success status.
+Conditional writes|If-Match carries a stale entity tag|412 Precondition Failed|Unconditional replacement|The version precondition is false.
+Compatible evolution|Add an optional response field for tolerant clients|Existing fields remain usable|Every client must change|Clients that ignore unknown fields preserve their existing contract.
+Node.js Service Architecture|Separate request handling, asynchronous work and domain rules in Node.
+Event loop|A CPU-heavy loop runs synchronously|Other callbacks wait|Callbacks interrupt the loop|JavaScript executes a synchronous task to completion.
+Promise rejection|await a rejected promise inside try|Control enters catch|Returns undefined|Await propagates a rejection as an exception.
+Stream pressure|writable.write returns false|Wait for drain|Write faster|The destination buffer is above its preferred threshold.
+Module reuse|Two require calls resolve to the same cached module|Shared exports|Fresh copy per request|CommonJS caches modules by resolved filename.
+Environment values|process.env.PORT contains 8080|String|Number|Environment variables arrive as text.
+Backend Caching Strategies|Plan cache lifetimes and invalidation for a product pricing service.
+Cache hits|80 hits across 100 requests|80 percent hit rate|20 percent hit rate|Hits divided by total lookups measures reuse.
+Expiration|TTL 60 seconds set at 12:00:00|Expires at 12:01:00|Expires at 13:00:00|TTL measures lifetime in the specified unit.
+Cache keys|Price differs by market|Include market in key|Use only product ID|A key must distinguish inputs that change the result.
+Write invalidation|A price changes in storage|Invalidate affected entry|Keep stale entry indefinitely|A subsequent miss can repopulate the latest value.
+Request coalescing|Twenty simultaneous misses for one key|Share an in-flight lookup|Always require twenty reads|Concurrent callers can await one result.
+Event-Driven Order Processing|Design a reliable order pipeline with deduplication and explicit failure handling.
+Message identity|Retry carries the same event ID|Recognize duplicate|Treat as new sale|An immutable identifier connects retry attempts.
+At-least-once delivery|Consumer commits then misses acknowledgement|May receive duplicate|Never delivered again|The broker lacks confirmation and can redeliver.
+Ordering keys|Events for one order require ordering|Partition by order ID|Choose random partitions|A stable key places related events in one ordered stream.
+Dead letters|A malformed event fails every retry|Isolate after bounded retries|Block all later events forever|A separate failure queue permits investigation and continued processing.
+Transactional outbox|Order and outbox row commit together|Both durable or neither|Publish must succeed before commit|A local transaction records the event intent alongside business state.
+GraphQL Query Modeling|Shape a bookstore API around client-selected fields and nested resources.
+Selection sets|{ book { title } }|Only title requested for book|All book fields requested|Clients specify the response shape.
+Nullable types|A field declared String returns null|Valid|Always an error|Fields allow null unless marked non-null.
+Variables|query Book($id: ID!)|An ID is required|The ID is optional|The exclamation mark excludes null.
+Aliases|first: book(id:1)|Response key first|Response key id|An alias changes the result field name.
+Batch resolvers|Twenty authors requested for twenty books|Batch by author IDs|Require twenty SQL round trips|Combining lookups avoids one call per parent.
+Service Reliability and Timeouts|Set deadlines and recovery behavior for downstream dependencies.
+Deadline budget|One second budget with 650 ms elapsed|350 ms left|650 ms left|Subtract elapsed time before forwarding work.
+Backoff|100 ms doubled twice|400 ms|300 ms|Each retry multiplies the previous delay.
+Jitter|Many clients retry on the same schedule|Randomize delay within bounds|Synchronize retries|Spreading retry times reduces simultaneous demand.
+Circuit breaking|Open circuit receives another call|Fail fast|Send every call through|An open circuit temporarily protects a failing dependency.
+Concurrency limits|Eight permits already in use out of eight|Queue or reject more work|Admit unlimited requests|The limit bounds active operations.
+REST Pagination and Search|Build an efficient product directory with repeatable ordering.
+Offset calculation|Page index 2 with 25 rows per page|Skip 50|Skip 25|Zero-based indices multiply by page size.
+Stable ordering|Two items share a timestamp|Add ID as tie breaker|Rely on storage order|A unique secondary sort produces deterministic order.
+Cursor continuation|ORDER BY id ASC after id 40|WHERE id > 40|WHERE id >= 40|The last returned record must be excluded.
+Lookahead|Request 11 rows for a 10-row page|Extra row signals more|Always display all 11|One more result detects a following page.
+Empty results|A valid search has no matches|Empty collection|Missing endpoint|A search can succeed without any matching members.
+Background Jobs and Batch Pipelines|Move a long-running invoice export out of the request lifecycle.
+Accepted work|Export queued for later processing|202 Accepted|201 for completed download|The server has accepted work that remains incomplete.
+Chunk sizing|105 records processed in groups of 20|Six chunks|Five chunks|The last five records require a partial group.
+Checkpointing|Crash after committing chunk 7|Resume from chunk 8|Skip to chunk 9|A durable checkpoint identifies the last successful boundary.
+Retry safety|Export filename derived from stable job ID|Can reuse output path|Requires a new path each retry|A deterministic destination keeps retry outputs identifiable.
+Scheduling|Four workers process 12 equal one-minute jobs without overhead|Three minutes|Twelve minutes|Four independent jobs can proceed in each wave.

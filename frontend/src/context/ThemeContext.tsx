@@ -1,43 +1,37 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { Moon, Sun } from 'lucide-react'
 
-type Theme = 'dark' | 'light';
+type Preference = 'system' | 'dark' | 'light'
+const ThemeContext = createContext<{ preference: Preference; dark: boolean; change: (value: Preference) => void }>({
+  dark: false, preference: 'system', change: () => undefined,
+})
+export const useTheme = () => useContext(ThemeContext)
+const system = window.matchMedia('(prefers-color-scheme: dark)')
 
-interface ThemeContextValue {
-  theme: Theme;
-  toggleTheme: () => void;
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const [preference, setPreference] = useState<Preference>(() => document.documentElement.dataset.preference as Preference || 'system')
+  const [systemDark, setSystemDark] = useState(system.matches)
+  useEffect(() => {
+    function sync() {
+      setSystemDark(system.matches)
+      if (preference === 'system') document.documentElement.dataset.theme = system.matches ? 'dark' : 'light'
+    }
+    system.addEventListener('change', sync)
+    return () => system.removeEventListener('change', sync)
+  }, [preference])
+
+  function change(value: Preference) {
+    setPreference(value)
+    document.documentElement.dataset.theme = value === 'system' ? (system.matches ? 'dark' : 'light') : value
+    try { localStorage.setItem('lms_theme', value) } catch { /* Session only */ }
+  }
+  const dark = preference === 'system' ? systemDark : preference === 'dark'
+  return <ThemeContext.Provider value={{ preference, dark, change }}>{children}</ThemeContext.Provider>
 }
 
-const ThemeContext = createContext<ThemeContextValue | null>(null);
-
-export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>(() => {
-    const stored = localStorage.getItem('lms_theme');
-    return (stored as Theme) || 'dark';
-  });
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('lms_theme', theme);
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [theme]);
-
-  const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
-
-  return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
-  );
-};
-
-export const useTheme = (): ThemeContextValue => {
-  const ctx = useContext(ThemeContext);
-  if (!ctx) throw new Error('useTheme must be used inside ThemeProvider');
-  return ctx;
-};
-
-export default ThemeContext;
+export function ThemeToggle() {
+  const { change, dark } = useTheme()
+  const label = `Switch to ${dark ? 'light' : 'dark'} mode`
+  return <button type="button" className="icon-button" aria-label={label} title={label}
+    onClick={() => change(dark ? 'light' : 'dark')}>{dark ? <Sun /> : <Moon />}</button>
+}

@@ -1,0 +1,49 @@
+Data Structures and Algorithms
+Array Scans and Sliding Windows|Find high-demand time intervals in a sequence of order counts.
+Index bounds|Last valid zero-based index in length 8|7|8|Counting starts at zero.
+Prefix sums|Prefix totals [0,3,8,10] for interval [1,3)|7|10|Subtract the prefix before the interval from the ending total.
+Window updates|Window sum 12 drops 5 and adds 8|15|25|Subtract the outgoing item before adding the incoming item.
+Two pointers|Sorted [1,4,8] with target 12 and endpoints summing to 9|Advance left|Decrease right|A bigger sum requires a larger minimum candidate.
+Subarray counts|Contiguous length-3 windows in six items|4|3|There are n minus k plus one possible start positions.
+Linked Lists from First Principles|Build a playlist that supports insertion, removal and reversal.
+Head insertion|A→B, prepend C|C→A→B|A→B→C|The new node points to the previous head.
+Bypassing nodes|A→B→C then A.next = B.next|A→C|B→C|The link from A skips B.
+Tail termination|Last node in a noncircular singly linked list|next is null|next points to head|A null link marks the boundary.
+Reversal|Reverse 1→2→3|3→2→1|1→3→2|Every link changes direction and the old tail becomes the head.
+Cycle detection|Slow and fast pointers meet after advancing in a singly linked list|Cycle present|List necessarily empty|Different speeds eventually coincide inside a cycle.
+Stacks Queues and Parsing|Implement expression checks and task queues with explicit ordering.
+Stack pop|Push A then B then pop|B|A|The most recent unremoved item leaves first.
+Queue dequeue|Enqueue A then B then remove front|A|B|FIFO preserves arrival order.
+Bracket matching|([)]|Invalid nesting|Valid because counts match|A closing symbol must match the latest unmatched opener.
+Postfix evaluation|2 3 + 4 *|20|14|The addition result becomes an operand of multiplication.
+Circular buffers|Advance index 4 in a five-slot ring|(4+1) mod 5 equals 0|5|Modular arithmetic wraps to the first slot.
+Search Trees and Traversals|Index a dictionary and inspect tree shape using ordered traversals.
+BST insertion|Insert 3 beneath 7 in a distinct-key BST|Left subtree|Right subtree|Smaller keys belong on the left.
+Inorder traversal|Root B with left A and right C|A B C|B A C|Inorder visits left, node, then right.
+Preorder traversal|Root B with left A and right C|B A C|A C B|Preorder processes the parent before its children.
+Postorder traversal|Root B with left A and right C|A C B|B A C|Postorder waits until both subtrees finish.
+Worst-case depth|Insert sorted keys into an empty unbalanced BST|Linear depth|Guaranteed logarithmic depth|Each new key extends one side of the tree.
+Graph Algorithms for Route Planning|Model connections and find routes across weighted and unweighted networks.
+Adjacency lists|Undirected edge A–B|Record both neighbors|Record only A to B|Either endpoint can be the starting point.
+Breadth-first search|Unweighted routes with 2 and 4 edges|Two-edge route|Four-edge route|Level order reaches a vertex in the fewest hops.
+Depth-first search|DFS hits a vertex with no new neighbors|Backtrack|Restart entire traversal|The saved path identifies the prior unfinished branch.
+Relaxation|Current distance 12, alternative 5+4|Update to 9|Keep 12|A shorter discovered route improves the upper bound.
+Topological ordering|Dependencies A precedes B and B precedes C|A B C|C B A|Every directed prerequisite must occur earlier in the ordering.
+Dynamic Programming Patterns|Derive small states for budgeting and sequence alignment problems.
+Base cases|Ways to make amount zero using no coins|1|0|The empty selection is one valid construction.
+Memoization|Two recursive calls need the same solved state|Reuse cached result|Recompute every branch|The answer depends only on the state key.
+Tabulation|dp[i] depends on dp[i-1] for positive i|Compute increasing i|Start from largest i|Each dependency must be ready before its consumer.
+Knapsack decisions|Capacity 4, item weight 5|Skip this item|Take it once|Taking it violates the remaining budget.
+Common subsequences|Longest common subsequence of ABC and AC|AC|ABC|A subsequence may skip symbols but must appear in both strings.
+Sorting and Binary Search|Choose an ordering algorithm and implement reliable boundary searches.
+Stable sorting|Equal keys originally A then B|A remains before B|Order must reverse|Stability preserves input order among ties.
+Merge step|Merge sorted [1,5] and [2,4]|1,2,4,5|1,5,2,4|Choose the smaller remaining head repeatedly.
+Partitioning|Pivot 4 and values 2,9,1|2 and 1 belong below pivot|9 belongs below pivot|Comparison separates smaller and larger keys.
+Lower bound|First value at least 4 in [1,4,4,6]|Index 1|Index 2|Lower bound selects the first equal value.
+Binary search complexity|Doubling a power-of-two search range|One more halving|Twice as many halvings|Repeated halving grows logarithmically.
+Hash Tables and Priority Queues|Build a frequency counter and select top items without sorting everything.
+Hash collisions|Different keys land in one bucket|Compare actual keys|Discard the earlier key|A bucket index does not establish key equality.
+Load factor|12 entries across 16 buckets|0.75|1.33|Divide entry count by bucket count.
+Resizing|Capacity used by the hash index changes|Redistribute entries|All indices must stay identical|The index calculation may depend on capacity.
+Heap order|Root of a min heap containing 5,2,8|2|8|Every parent is at most as large as its children.
+Top K selection|Keep the largest three values in a bounded heap|Evict the smallest|Evict the largest|A min heap exposes the weakest retained candidate.

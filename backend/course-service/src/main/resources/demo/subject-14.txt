@@ -1,0 +1,31 @@
+Computer Science Fundamentals
+Binary Numbers and Digital Logic|Trace how small processors represent numbers and evaluate logic.
+Place values|Binary 1011 as unsigned decimal|11|13|The set bits contribute eight, two and one.
+Unsigned range|Largest unsigned four-bit integer|15|16|Sixteen combinations include zero.
+Logical conjunction|true AND false|false|true|Both operands must be true.
+Exclusive or|1 XOR 1|0|1|Exclusive OR is true when the inputs differ.
+Left shift|Unsigned 3 shifted left once with enough space|6|4|Moving bits one place left doubles their weights.
+Operating Systems for Developers|Trace a process from scheduling to memory and file access.
+CPU scheduling|Three equal ready tasks share a round-robin scheduler|Each gets turns|First runs forever by design|A time slice rotates ready tasks.
+Address spaces|Two independent processes use the same virtual address|May map to different memory|Must share the same byte|Address translation is scoped to a process.
+Page counts|16 KiB split into 4 KiB pages|4 pages|12 pages|Divide the total size by the page size.
+Thread sharing|Two threads of one process access a global variable|Shared value|Separate process copies|Threads normally share their process address space.
+Blocking I/O|A thread waits for a disk read|Other ready threads can run|Every CPU must stop|The scheduler can use another runnable task.
+Computer Networks in Practice|Follow messages across layers using simple timing and addressing examples.
+Bytes and bits|Transfer 1000 bytes|8000 bits|1000 bits|A byte comprises eight bits.
+One-way delay|Symmetric path with 40 ms round trip and negligible processing|20 ms one way|80 ms one way|The round trip contains two equal journeys.
+Transport semantics|A program needs an ordered byte stream|TCP|Unmodified UDP alone|TCP supplies ordered reliable stream delivery while connected.
+Port addressing|Two services share one host address|Different ports can distinguish them|Host must have two IPs|Ports identify transport endpoints on a host.
+Serialization time|Send 8 megabits over 4 megabits per second without overhead|2 seconds|32 seconds|Transfer time equals size divided by rate.
+Discrete Mathematics for Programmers|Use sets, logic and counting to reason about program behavior.
+Set union|{1,2} union {2,3}|{1,2,3}|{2}|Union includes members appearing on either side.
+Intersection|{a,b} intersect {b,c}|{b}|{a,c}|An intersection retains shared elements.
+Cartesian products|A has two values and B has three|Six ordered pairs|Five ordered pairs|Each first choice can pair with every second choice.
+Logical negation|NOT (A AND B)|NOT A OR NOT B|NOT A AND NOT B|At least one false operand makes the conjunction false.
+Induction|Show a base case and prove n implies n+1|All successive natural cases follow|Only the base case follows|The implication propagates validity from each established case.
+Compilers and Language Processing|Build a small expression evaluator from tokens through execution.
+Tokenization|12 + 34 ignoring spaces|Three tokens|Five numeric tokens|Consecutive digits form one integer token.
+Operator precedence|2 + 3 * 4|14|20|Multiplication binds more tightly than addition.
+Associativity|10 - 4 - 2 under left associativity|4|8|The left subtraction is grouped first.
+Syntax trees|Root operator of (2+3)*4|Multiplication|Addition|The last outer operation combines the two child expressions.
+Constant folding|Compile-time replacement of 2*8|16|Requires runtime input|A pure expression of constants can be evaluated early.

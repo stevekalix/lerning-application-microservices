@@ -1,0 +1,61 @@
+Frontend Development
+Semantic HTML and Accessible Forms|Make a registration form usable by keyboard, screen reader and touch.
+Label association|<label for="city">City</label><input id="city">|Clicking City focuses input|Label is unrelated|The for attribute references the control ID.
+Button behavior|<button>Save</button> inside a form|Submits by default|Always inert|The missing button type defaults to submit in a form.
+Required fields|<input required> with empty value|Native submission blocked|Empty value accepted|Constraint validation detects a missing value.
+Field groups|Two radio buttons share name="plan"|One selection|Independent choices|A shared name makes radio controls mutually exclusive in the same form.
+Accessible naming|Icon-only button with aria-label="Close"|Announced as Close|Name comes from file path|The explicit accessible name describes the action.
+Responsive CSS Layouts|Build a product gallery that adapts from a narrow phone to a large desktop.
+Box sizing|width 200px with border-box and 20px padding on each side|200px outer width|240px outer width|Padding is included in the specified border box.
+Flexible tracks|grid-template-columns: 1fr 2fr in 300px with no gap or minimums|100px and 200px|150px each|Flexible space is divided by the sum of track weights.
+Wrapping|Three fixed 120px items in a 260px wrapping row|Two on first line|All on first line|The third item exceeds remaining space.
+Relative units|1.5rem at a 16px root size|24px|16px|rem multiplies the root font size.
+Clamped scaling|clamp(16px, 3vw, 32px) at 400px|16px|12px|The minimum overrides a smaller preferred value.
+Modern JavaScript in the Browser|Implement an interactive shopping basket with predictable value handling.
+Strict comparisons|"5" === 5|false|true|Strict equality avoids string to number conversion.
+Array transforms|[1,2].map(x => x+1)|[2,3]|[1,2,3]|Each input produces one transformed output.
+Closure state|let x = 1; const read = () => x; x = 4; read()|4|1|The function captures a live binding.
+Nullish defaults|0 ?? 10|0|10|Only null and undefined activate the fallback.
+Promise ordering|Queue a resolved promise callback then log synchronously|Synchronous log first|Promise callback first|Microtasks run after the current call stack unwinds.
+React Components and State|Design reusable controls for a task board with editable cards.
+Functional updates|Two setCount(c => c+1) calls from 0|2|1|Each updater receives the previous queued result.
+State snapshots|setCount(5) then read count in the same handler starting at 1|1|5|A handler sees the state snapshot of its render.
+Stable keys|Sort rows keyed by permanent IDs|Row state follows identity|Row state follows position|Keys connect sibling elements across renders.
+Controlled inputs|value={name} without an update handler|Editing cannot persist|DOM owns the new value|React supplies the displayed value on each render.
+Effect cleanup|A subscribed effect reruns after dependencies change|Old subscription cleaned first|Both subscriptions must stay|React invokes the prior cleanup before the next setup.
+TypeScript for Frontend Teams|Replace ambiguous UI payloads with explicit contracts and safe narrowing.
+Union narrowing|typeof value === "string" for string or number|String branch|Number branch|The runtime check narrows the static union.
+Optional fields|profile.name?.length when name is missing|undefined|0|Optional chaining stops on a nullish receiver.
+Literal inference|const mode = "grid" as const|Literal grid|Any string|A const assertion prevents widening.
+Generic inference|identity<number>(3) with identity<T>(x:T):T|number|unknown|The type parameter connects input and output.
+Exhaustive handling|A remaining union variant assigned to never|Compiler error|Implicit default|A reachable variant is incompatible with never.
+Browser Performance Engineering|Reduce startup latency and visual shifts on a media-heavy home page.
+Transfer budgets|Four 250 KB images|1000 KB|250 KB|All requested assets contribute to transferred bytes.
+Image reservation|Image has intrinsic width and height|Browser reserves aspect ratio|No space before decoding|Known dimensions provide a layout ratio before pixels arrive.
+Lazy loading|loading="lazy" on below-fold images|Fetch can be deferred|All images preload|The browser can wait until images approach the viewport.
+Code splitting|import("./editor") inside a click handler|Loads on demand|Always runs on page load|A dynamic import moves module evaluation to the call site.
+Long tasks|A synchronous 120 ms handler at 60 frames per second|Several frames missed|Fits a single frame|A frame budget is approximately 16.7 milliseconds.
+Design Systems with CSS Tokens|Create reusable typography, spacing and color primitives for a component library.
+Inheritance|A child inherits --accent from its parent|Parent value available|Variable always undefined|Custom properties inherit by default.
+Fallbacks|var(--gap, 8px) when gap is missing|8px|0px|The fallback supplies a value for an unavailable variable.
+Spacing scale|calc(3 * 8px)|24px|11px|A unitless factor scales a length.
+Selector priority|.button.primary and .button in the same layer|Two-class selector wins|Later single class always wins|Class count increases specificity.
+Reduced motion|prefers-reduced-motion: reduce matches|Suppress decorative animation|Require faster animation|Removing unnecessary motion respects the preference.
+Client Routing and URL State|Make a searchable directory shareable and compatible with browser history.
+Query parsing|new URLSearchParams("q=red+tea").get("q")|red tea|red+tea|Form-style query decoding interprets plus as a space.
+Path encoding|encodeURIComponent("a/b")|a%2Fb|a/b|A segment must escape a slash that would otherwise divide the path.
+History replacement|replaceState updates the current entry|History length unchanged|One new entry|Replacement does not push a new navigation.
+Repeated filters|new URLSearchParams("tag=a&tag=b").getAll("tag")|Both tags|Only the first|The collection preserves repeated keys.
+Deep links|Reload /reports/7 on an SPA host|Serve app shell for the route|Require a physical reports folder|The browser requests the path before the client router starts.
+Data Visualization with SVG|Draw a responsive chart and explain its scale to readers.
+Coordinate mapping|Map 25 from domain 0–100 into range 0–400|100|25|A quarter of the domain corresponds to a quarter of the range.
+Vertical direction|Increase SVG y by 20 in default coordinates|Moves down|Moves up|The default origin is at the upper left.
+Path commands|M 0 0 L 10 10|Diagonal line|Circle|M positions the cursor and L connects two points.
+Circle area|Double radius while preserving units|Four times the area|Twice the area|Area scales with the square of radius.
+Alternative text|A line chart conveys a falling trend|Include a trend summary|Describe only its color|A text equivalent should convey the underlying information.
+Web Components and Custom Elements|Build a portable status badge that works across JavaScript frameworks.
+Registration|customElements.define("job-state", JobState)|Valid custom name|Hyphens prohibited|Autonomous custom element names require a hyphen.
+Connection|Insert a defined element into the document|connectedCallback runs|Only constructor can run|The connection hook responds to document insertion.
+Observed attributes|Update a name listed in observedAttributes|attributeChangedCallback runs|Changes ignored|The static list opts attributes into notifications.
+Shadow boundaries|Internal styles in a shadow root|Scoped selectors|Global stylesheet|Shadow DOM isolates ordinary selector matching.
+Slot content|Default slot receives unassigned light DOM children|Children appear in the slot|Children always disappear|Slot projection places matching host content in the shadow tree.

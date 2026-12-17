@@ -1,0 +1,37 @@
+DevOps
+Git Collaboration for Product Teams|Manage feature work with focused commits and reviewable changes.
+Staging|Edit a file after staging its earlier version|Index keeps earlier snapshot|Staged version updates automatically|The index records content at staging time.
+Branch references|Create a branch at the current commit|Both references initially coincide|All files duplicated in history|A branch is a pointer to a commit.
+Diff scope|git diff --staged|Staged versus HEAD|All remote differences|The staged comparison reviews the next commit.
+Merge conflicts|Two branches change the same line differently|May need manual resolution|Always takes newest timestamp|Overlapping edits can lack an unambiguous merge.
+Review history|git log --oneline|Compact commit summaries|Untracked file list|Log walks commit history.
+Container Basics with Docker|Package a small web application with repeatable runtime configuration.
+Image layers|A later build step changes while preceding inputs stay fixed|Earlier layers reusable|Every earlier layer invalidated|Layer caching reuses matching preceding inputs.
+Build context|Exclude generated output in .dockerignore|Smaller context|Larger runtime heap|Ignored paths need not be transferred to the builder.
+Port mapping|8080:80|Host 8080 to container 80|Host 80 to container 8080|The host port precedes the target port.
+Persistent volumes|A container is replaced with the same named volume mounted|Volume data persists|All volume data vanishes|Named storage is independent of container replacement.
+Multi-stage builds|Copy only compiled output into the runtime stage|Build tools can stay outside final image|Compiler always shipped|Each stage supplies its own filesystem.
+Continuous Integration Pipelines|Design a fast build that produces traceable release artifacts.
+Stage ordering|Unit tests consume compiled classes|Build before testing|Publish before compilation|A consumer requires the artifact produced by its dependency.
+Parallel jobs|Independent tests take 4 and 6 minutes on separate runners|6 minutes without overhead|10 minutes without overhead|The slower parallel branch determines elapsed time.
+Dependency cache|Lockfile changes|Use a fresh cache key|Always reuse old key|Resolved package versions influence valid cached content.
+Artifact identity|Release tagged by immutable commit ID|Traceable source revision|Only identifies branch name|The commit identifies the exact source snapshot.
+Failure propagation|Required checks fail|Block release|Publish as successful|A gate prevents promotion of a failed build.
+Kubernetes Application Operations|Reason about desired replicas, readiness and gradual service updates.
+Desired state|Deployment wants three replicas but two exist|Controller works toward three|Target automatically becomes two|Reconciliation compares observed state with the specification.
+Pod readiness|A container starts but its dependencies are loading|Wait before routing traffic|Ready by definition|Startup and readiness are separate conditions.
+Label selectors|Service selects app=shop and pod label app=cart|No match|Always selected|Label values must satisfy the selector.
+Rolling capacity|Three desired replicas and maxSurge one|Up to four during rollout excluding terminating pods|Exactly two maximum|Surge permits extra replicas above desired count.
+Resource requests|Three pods request 250m CPU each|750m requested|250m requested|Requests add across scheduled pods.
+Infrastructure as Code|Model reproducible environments with controlled changes and review.
+Declarative state|Specification sets replica count to four|Describes target state|Prescribes every low-level operation|The engine determines changes needed to reach the target.
+Change plans|Plan proposes replacing a stateful resource|Review migration impact|Assume in-place update|Replacement can change resource identity and storage behavior.
+Drift detection|Actual configuration differs from tracked intent|Investigate drift|Always discard specification|Out-of-band changes require reconciliation.
+Reusable modules|Three environments share a common network layout|Parameterize a module|Maintain unrelated copies|A shared definition centralizes common behavior.
+State coordination|Two writers attempt to update one state file|Serialize writes|Allow last writer to erase prior changes|Concurrent state updates can conflict.
+Observability for Web Services|Correlate metrics, structured events and traces during a latency incident.
+Rates|300 requests in 60 seconds|5 requests per second|300 requests per second|Normalize event count by observation time.
+Error fractions|12 failures among 600 calls|2 percent|12 percent|The denominator includes all attempts.
+Trace context|Several services handle one request|Propagate trace identifier|Assign unrelated trace IDs|A common trace links work across service boundaries.
+Label cardinality|Unique user IDs used as metric labels|Many time series|One fixed time series|Each distinct label combination creates a separate series.
+Latency distributions|A few requests are much slower than the median|Inspect tail percentiles|Ignore outliers automatically|A central value can conceal poor experiences for some callers.

@@ -1,0 +1,31 @@
+Cybersecurity
+Privacy Engineering for Product Teams|Reduce unnecessary collection in a fictional newsletter service.
+Purpose limitation|Weekly newsletter needs an address|Collect email|Require employment history|Each field should serve the stated purpose.
+Data minimization|Only age band is needed|Retain the band|Store the full birth date by default|A coarser value can answer the business question.
+Retention planning|Temporary export has served its purpose|Follow scheduled removal policy|Retain indefinitely by accident|A lifecycle specifies when working copies cease to be needed.
+Aggregate reporting|Report weekly registrations|Use counts|Publish subscriber names|A total can answer a trend question without listing people.
+Synthetic testing|A design team needs sample profiles|Use fictional records|Copy customer details|Synthetic records avoid introducing real personal details into design work.
+Identity and Access Fundamentals|Specify permissions for a learning workspace with separate student and editor roles.
+Authentication|A session identifies a signed-in learner|Establishes identity|Grants every permission|Identification alone does not authorize actions.
+Authorization|An editor can publish a course|Permission decision|Username formatting|An action is evaluated against allowed responsibilities.
+Least privilege|A report viewer only reads totals|Grant report read access|Grant all administrative rights|Permissions should cover the assigned duty.
+Ownership boundaries|Two students keep separate private notes|Limit each to their own notes|Share by default|Ownership distinguishes records even within one role.
+Access reviews|A temporary project assignment ends|Review and remove temporary grants|Keep every historical grant|Responsibilities change over time.
+Secure Software Delivery Practices|Maintain an inventory and review process for a fictional scheduling product.
+Dependency inventory|Which components ship in a build?|Use a component manifest|Read only the product name|A manifest links component versions to the release.
+Change review|A proposed update changes data retention|Include the data owner|Review indentation alone|Domain owners can evaluate behavior against requirements.
+Secret handling|A service needs a deployment credential|Use protected runtime configuration|Place it in public source|Separating configuration prevents distributing values with code.
+Release provenance|A release must link to its source|Record build and revision identifiers|Keep only a mutable alias|Traceability requires stable references.
+Maintenance planning|A library reaches end of support|Schedule migration and tests|Assume indefinite updates|Maintenance ownership includes dependency lifecycle planning.
+Defensive Logging and Audit Design|Design a privacy-conscious audit trail for administrative changes.
+Audit events|An instructor publishes a course|Capture actor, action and time|Record only page color|An audit event should explain the change.
+Sensitive fields|A request contains a private note|Exclude note text from routine logs|Copy every request field|Operational logs need only relevant metadata.
+Time alignment|Services use different local zones|Record unambiguous timestamps|Drop time zone information|A common reference supports chronological comparison.
+Correlation|Several events belong to one import|Use a job identifier|Group by text length|A stable relationship connects related events.
+Access boundaries|Logs contain operational details|Restrict readership by duty|Expose to every visitor|Access depends on the information and task.
+Incident Coordination and Recovery|Plan a tabletop exercise for a service outage using fictional records.
+Triage|Reports cite unavailable course pages|Assess scope and impact|Assume every system failed|Observed symptoms establish the initial scope.
+Coordination|Multiple teams work on recovery|Assign a coordinator|Leave responsibilities implicit|A named coordinator reduces duplicated decisions.
+Status updates|Root cause remains uncertain|Separate observations from hypotheses|Present guesses as confirmed|Clear confidence levels support decisions.
+Recovery validation|A service process restarts|Check a representative user journey|Declare recovery based on process count|A running process alone does not demonstrate useful service.
+Retrospectives|A recurring issue appears in reviews|Assign a measurable follow-up|Close without ownership|An owner and due date make improvements trackable.
